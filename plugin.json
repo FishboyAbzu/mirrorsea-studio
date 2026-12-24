@@ -1,0 +1,18 @@
+{
+  "id": "mirrorsea",
+  "name": "Mirrorsea Studio",
+  "version": "1.0.1871",
+  "icon": "icon.png",
+  "page": "page/index.html",
+  "settings": "page/settings.html",
+  "needs": ["capture"],
+  "notices": {},
+  "min_alogs": "0.1.40",
+  "updates": "approved",
+  "exe": "mirrorsea-launcher.exe",
+  "args": [],
+  "runs": "page",
+  "default": true,
+  "opt_in": false,
+  "about": "Opens Mirrorsea Studio, Abzu's 3D Aniimo photo studio, character creator and Aniilog, from inside aLogs."
+}

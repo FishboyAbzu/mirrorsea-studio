@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mirrorsea Studio</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="head">
+    <img src="img/icon.png" alt="">
+    <div><h1>Mirrorsea <span>Studio</span></h1><div class="tag">3D photo studio, character creator and Aniilog for Aniimo</div></div>
+  </div>
+
+  <div class="hero">
+    <img src="img/photo.jpg" alt="A photo taken in the Photo Studio of Mirrorsea Studio">
+    <div class="bar">
+      <button id="open" disabled>Open Mirrorsea Studio</button>
+      <span class="state"><span class="dot" id="dot"></span><span id="state">Waiting for aLogs…</span></span>
+    </div>
+  </div>
+  <p class="err" id="err"></p>
+  <div class="card only" id="get" style="margin-top:10px" hidden>
+    <h3>Mirrorsea Studio itself is not here yet</h3>
+    <p>Download <b>mirrorsea-studio-&lt;version&gt;-win64.zip</b> from the newest release at <b>github.com/FishboyAbzu/mirrorsea-studio</b>, unpack it into this folder and come back:</p>
+    <p><b id="want"></b></p>
+    <p>If it lies somewhere else, write its folder into the settings of this plug-in.</p>
+  </div>
+
+  <div class="tiles">
+    <figure class="tile only"><img src="img/pose.jpg" alt="Pose Mode: a character with its pose panel"><figcaption><h3>Pose Mode <span class="tag2">only here</span></h3><p>Bend any joint, down to the fingers. Save your own poses.</p></figcaption></figure>
+    <figure class="tile"><img src="img/photo5.jpg" alt="Two characters and an Aniimo in the Photo Studio"><figcaption><h3>Photo Studio</h3><p>Your characters and Aniimo together, on nine of the game's backdrops.</p></figcaption></figure>
+    <figure class="tile"><img src="img/ultimate.jpg" alt="A moment of an ultimate"><figcaption><h3>Ultimates</h3><p>With the game's own camera. Pause at the best moment.</p></figcaption></figure>
+    <figure class="tile"><img src="img/creator.jpg" alt="The Character Creator with a page of outfits"><figcaption><h3>Your character</h3><p>Copy your look from the game, then try on outfits and dyes.</p></figcaption></figure>
+    <figure class="tile"><img src="img/sets.jpg" alt="The Transmog Sets of an Aniimo"><figcaption><h3>Aniilog in 3D</h3><p>Skills, forms and Transmog Sets, live on the model.</p></figcaption></figure>
+    <figure class="tile"><img src="img/viewer.jpg" alt="The 3D Viewer"><figcaption><h3>3D Viewer</h3><p>Every sparkling type, from every side.</p></figcaption></figure>
+  </div>
+
+  <h2>Taken in Mirrorsea Studio</h2>
+  <div class="strip">
+    <img src="img/photo2.jpg" alt="A photo taken in the Photo Studio">
+    <img src="img/photo3.jpg" alt="A photo taken in the Photo Studio">
+    <img src="img/photo4.jpg" alt="A photo taken in the Photo Studio">
+  </div>
+
+  <p class="foot"><b>13 languages. Homeland backdrop coming soon.</b> Never touches the running game and sends nothing about you.</p>
+
+  <details>
+    <summary>What it reads, and where things are</summary>
+    <ul>
+      <li>It reads your installed Aniimo files and never changes them.</li>
+      <li>"Read from the game" uses the game picture that aLogs shares, only after you press it. The page "Look code" reads the small file with the look you are editing.</li>
+      <li>It only asks two public web servers for the date, so outfits open on their release day.</li>
+      <li>Photos, poses and characters stay on this PC. The first start copies about 280 MB of the game's shaders into the plug-in's data folder.</li>
+    </ul>
+    <dl>
+      <dt>Studio</dt><dd id="path">…</dd>
+      <dt>Plug-in</dt><dd id="ver">…</dd>
+      <dt>Last</dt><dd id="last">–</dd>
+    </dl>
+  </details>
+
+  <script src="bridge.js"></script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let busy = false;
+    function show(s) {
+      const st = s.status, studio = st && st.studio;
+      $("ver").textContent = `${s.version}${st ? ` (launcher ${st.launcher})` : ""}`;
+      $("dot").className = "dot" + (studio && studio.running ? " on" : studio && !studio.found ? " warn" : "");
+      if (!st) {
+        $("state").textContent = s.running ? "Starting…" : "Not running";
+        $("open").disabled = true;
+        return;
+      }
+      $("path").textContent = studio.path + (studio.found ? "" : "  (not found)");
+      $("last").textContent = st.last || "–";
+      $("err").textContent = st.error || "";
+      $("get").hidden = studio.found;
+      if (!studio.found) { $("want").textContent = studio.path.replace(/[\\/][^\\/]*$/, ""); $("state").textContent = "Mirrorsea Studio is not here yet"; $("open").disabled = true; return; }
+      $("open").disabled = busy;
+      $("open").textContent = studio.running ? "Show Mirrorsea Studio" : "Open Mirrorsea Studio";
+      $("state").textContent = studio.running ? "Open" : "Ready";
+    }
+    async function refresh() {
+      try { show(await alogs.state()); }
+      catch (e) { $("state").textContent = "Not inside aLogs (" + (e.message || e) + ")"; }
+    }
+    $("open").onclick = async () => {
+      busy = true; $("open").disabled = true; $("state").textContent = "Opening…";
+      try { await alogs.command("open"); } catch (e) { $("err").textContent = String(e.message || e); }
+      setTimeout(() => { busy = false; refresh(); }, 1500);
+    };
+    refresh(); setInterval(refresh, 1500);
+  </script>
+</body>
+</html>
