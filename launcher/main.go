@@ -56,7 +56,24 @@ func loadSettings() Settings {
 
 // studio is the app this launcher opens (see places.go for the order) and whether it is there.
 func studio(s Settings) (Place, bool) {
-	return pick(places(s, dataDir, pluginDir, os.Getenv("LOCALAPPDATA")), isFile)
+	return pick(places(s, dataDir, pluginDir, setupFolder(), os.Getenv("LOCALAPPDATA")), isFile)
+}
+
+// setupFolder is where the player let the installer put the app: its entry in Windows' list of installed programs. "" when there is none.
+func setupFolder() string {
+	name, _ := syscall.UTF16PtrFromString(`Software\Microsoft\Windows\CurrentVersion\Uninstall\MirrorseaStudio`)
+	value, _ := syscall.UTF16PtrFromString("InstallLocation")
+	var k syscall.Handle
+	if syscall.RegOpenKeyEx(syscall.HKEY_CURRENT_USER, name, 0, syscall.KEY_READ, &k) != nil {
+		return ""
+	}
+	defer syscall.RegCloseKey(k)
+	buf := make([]uint16, 1024)
+	typ, size := uint32(0), uint32(len(buf)*2)
+	if syscall.RegQueryValueEx(k, value, nil, &typ, (*byte)(unsafe.Pointer(&buf[0])), &size) != nil || typ != syscall.REG_SZ {
+		return ""
+	}
+	return syscall.UTF16ToString(buf[:size/2])
 }
 
 // ---- processes ----

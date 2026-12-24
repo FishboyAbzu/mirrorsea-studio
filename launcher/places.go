@@ -11,7 +11,7 @@ import (
 // Place is a folder that may hold the app. Ours: one of the two folders that belong to aLogs. An app there is told to keep everything it writes in this plug-in's data folder;
 // an app the player installed by himself keeps its own places.
 type Place struct {
-	Name string // "settings", "data", "plugin", "installed"
+	Name string // "settings", "data", "plugin", "setup", "installed"
 	Exe  string
 	Ours bool
 }
@@ -24,8 +24,8 @@ func sameOrInside(p, dir string) bool {
 	return p == dir || strings.HasPrefix(p, dir+string(filepath.Separator))
 }
 
-// places lists where the app may be, in the order they are tried: the folder from the settings, <data>\app, <plug-in folder>\app, the usual install folder.
-func places(s Settings, data, plugin, local string) []Place {
+// places lists where the app may be, in the order they are tried: the folder from the settings, <data>\app, <plug-in folder>\app, the folder the installer was told, its usual folder.
+func places(s Settings, data, plugin, setup, local string) []Place {
 	dataApp, pluginApp := "", ""
 	if data != "" {
 		dataApp = filepath.Join(data, "app")
@@ -45,6 +45,9 @@ func places(s Settings, data, plugin, local string) []Place {
 	}
 	if pluginApp != "" {
 		l = append(l, Place{"plugin", filepath.Join(pluginApp, studioExe), true})
+	}
+	if setup != "" {
+		l = append(l, Place{"setup", filepath.Join(setup, studioExe), false})
 	}
 	if local != "" {
 		l = append(l, Place{"installed", filepath.Join(local, "Programs", "Mirrorsea Studio", studioExe), false})
