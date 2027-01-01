@@ -10,9 +10,10 @@ For Windows 10 and 11. Aniimo has to be installed on the same PC, from Steam or 
 
 ![Two characters and an Aniimo in the Photo Studio](page/img/photo5.jpg)
 
+- **Open world**: Breezy Plains and Whisperwake Isles as backdrops, with 22 areas and 13 cave levels, at any time of the day, in sun, rain, snow or thunder. Press Play and explore them as your character or an Aniimo: run, climb, swim and fly.
 - **Homeland**: build your own backdrop with the game's building mode, change the weather and the time of day, then press Play and walk through it as your character or an Aniimo.
 - **Pose Mode** (only here): bend any joint of a character or an Aniimo, down to the fingers. Save your own poses.
-- **Photo Studio**: your characters and Aniimo together, on nine of the game's backdrops.
+- **Photo Studio**: your characters and Aniimo together, on nine of the game's backdrops, in the Homeland or in the open world.
 - **Moves and ultimates**: with the game's own camera. Pause at the best moment.
 - **Your character**: copy your look from the game, then try on outfits, accessories and dyes.
 - **Aniilog in 3D**: skills, forms and Transmog Sets, live on the model.
@@ -43,6 +44,7 @@ It never touches the running game and sends nothing about you or your PC.
 
 - It takes photos, no videos. It does not know your account: the Aniilog shows everything as collected, and a look you make here cannot be sent to the game.
 - Only what is in the live game is shown. An outfit with a known release day opens by itself on that day.
+- The open world shows the landscape with its water, plants and objects. People, wild Aniimo, puzzles and doors are not in it.
 - Light, effects and moves are rebuilt to look like the game. In some places you can still see a difference.
 - After an update of Aniimo parts of the picture can be missing until there is a new version of the studio.
 - The studio smooths edges by itself. With an NVIDIA RTX card you can choose DLSS or DLAA instead (Settings, Display, Anti-Aliasing). If the graphics card stops responding while DLSS starts, the studio keeps DLSS off from then on and tells you.
